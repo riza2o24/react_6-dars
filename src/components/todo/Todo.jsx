@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { FaPenSquare } from 'react-icons/fa'
 import { ImBin2 } from 'react-icons/im'
 
 
@@ -55,8 +56,13 @@ import { ImBin2 } from 'react-icons/im'
                         <li key={item.id} className=' text-[#fff] text-[18px] font-[400] flex items-center justify-between mt-[10px]' >
                              <span>{item.text}</span>
                              <p className='text-[#040042]'>{item.paragrf}</p>
-                            
-                <button onClick={() => setText(todos.filter((t) => t.id !== item.id))} className='ml-[2] border-none p-[2px] rounded-lg bg-red-500 text-[#fff] '><ImBin2 className='text-[#da0000] w-[40px] h-[40px] p-[10px] rounded-[4px] bg-[#fff]'  /></button></li> ))
+
+                <div className='flex items-center gap-[5px]'>
+                <button onClick={() => setText(todos.filter((t) => t.id !== item.id))} className='ml-[2] border-none p-[2px] rounded-lg bg-red-500 text-[#fff] '><ImBin2 className='text-[#da0000] w-[40px] h-[40px] p-[10px] rounded-[4px] bg-[#fff]'  /></button>
+                    <button className=''><FaPenSquare className='text-[#fff] w-[45px] h-[45px]'/></button>
+                </div>
+
+                </li> ))
                 
                 
                 }
