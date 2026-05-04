@@ -7,13 +7,39 @@ import { ImBin2 } from 'react-icons/im'
     const [todos,setText] = useState([])
     const [input,setInput] = useState("")
     const [input2,setInput2] = useState("")
+    const [editId, setEditId] = useState(null)
 
-    const addTodos = () =>{
-        if(input.trim() || input2.trim()){
-            setText([...todos, {id: Date.now(), text: input , paragrf: input2}])
-            setInput(""), setInput2("")
-        }
+    const handleEdit = (item) => {
+    setInput(item.text)
+    setInput2(item.paragrf)
+    setEditId(item.id)
     }
+
+    const addTodos = () => {
+    if (input.trim() && input2.trim()) {
+
+        if (editId) {
+            const updatedTodos = todos.map((item) =>
+                item.id === editId
+                    ? { ...item, text: input, paragrf: input2 }
+                    : item
+            )
+            setText(updatedTodos)
+            setEditId(null)
+            
+        } else {
+            setText([
+                ...todos,
+                { id: Date.now(), text: input, paragrf: input2 }
+            ])
+        }
+
+        setInput("")
+        setInput2("")
+    }
+}
+
+
   return (
     <div className='container'>
 
@@ -39,7 +65,8 @@ import { ImBin2 } from 'react-icons/im'
                 <div className='w-[100%] h-[2px] bg-[#9c9c9c3f] mt-[2px]'></div>
 
 
-                 <button onClick={addTodos} className='px-[50px] py-[10px] bg-[#ff1a53] rounded-[4px] text-[#ffffff] text-[14px] hover:bg-[#ff3d6d] font-[600] mt-[135px] ml-[160px]'>Save</button>
+                 <button onClick={addTodos} className='px-[50px] py-[10px] bg-[#ff1a53] rounded-[4px] text-[#ffffff] text-[14px] hover:bg-[#ff3d6d] font-[600] mt-[135px] ml-[160px]'>{editId ? "Update" : "Save"}</button>
+
             </div>
 
         </div>
@@ -59,7 +86,9 @@ import { ImBin2 } from 'react-icons/im'
 
                 <div className='flex items-center gap-[5px]'>
                 <button onClick={() => setText(todos.filter((t) => t.id !== item.id))} className='ml-[2] border-none p-[2px] rounded-lg bg-red-500 text-[#fff] '><ImBin2 className='text-[#da0000] w-[40px] h-[40px] p-[10px] rounded-[4px] bg-[#fff]'  /></button>
-                    <button className=''><FaPenSquare className='text-[#fff] w-[45px] h-[45px]'/></button>
+                    <button onClick={() => handleEdit(item)}>
+                        <FaPenSquare className='text-[#fff] w-[45px] h-[45px]'/>
+                    </button>
                 </div>
 
                 </li> ))
